@@ -1,6 +1,6 @@
 # @barrysande/pesapal-sdk
 
-Typed Node.js client for the [Pesapal API 3.0](https://developer.pesapal.com/) —
+A typed Node.js client for the [Pesapal API 3.0](https://developer.pesapal.com/) —
 payments, recurring subscriptions, transaction status, IPN registration, refunds
 and order cancellation.
 
@@ -41,10 +41,10 @@ const pesapal = new PesapalClient({
   environment: "sandbox", // or 'live'
 });
 
-// Register an IPN once during setup, then load its persisted id at runtime.
+// 1. Register an IPN once during setup, then load its persisted id at runtime.
 const notificationId = process.env.PESAPAL_IPN_ID!;
 
-// Create a payment and redirect the customer.
+// 2. Create a payment and redirect the customer.
 const order = await pesapal.submitOrder({
   id: "ORDER-1001",
   amount: 1500,
@@ -54,9 +54,10 @@ const order = await pesapal.submitOrder({
   notificationId,
   billing: { email_address: "customer@example.com" },
 });
-// → redirect the customer to order.redirect_url
 
-// Confirm the outcome after a callback or IPN.
+// 3. redirect the customer to order.redirect_url
+
+// 4. Confirm the outcome after a callback or IPN.
 const status = await pesapal.getTransactionStatus(order.order_tracking_id);
 if (status.status_code === 1) {
   // 0 = INVALID, 1 = COMPLETED, 2 = FAILED, 3 = REVERSED
