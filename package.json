@@ -1,0 +1,39 @@
+{
+  "name": "bbs-pesapal-sdk",
+  "version": "0.1.0",
+  "description": "Typed Node.js client for the Pesapal API 3.0 — payments, transaction status, IPN registration, refunds and order cancellation.",
+  "keywords": [
+    "pesapal",
+    "payments",
+    "mpesa",
+    "kenya",
+    "east-africa",
+    "api-client",
+    "typescript"
+  ],
+  "author": "Barry Sande <barrysandebbs@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "~25.9.3",
+    "typescript": "~6.0.3"
+  }
+}
