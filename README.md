@@ -1,4 +1,4 @@
-# bbs-pesapal-sdk
+# @barrysande/pesapal-sdk
 
 Typed Node.js client for the [Pesapal API 3.0](https://developer.pesapal.com/) —
 payments, recurring subscriptions, transaction status, IPN registration, refunds
@@ -12,14 +12,28 @@ and order cancellation.
 
 ## Install
 
+Using pnpm:
+
 ```sh
-npm install bbs-pesapal-sdk
+pnpm add @barrysande/pesapal-sdk
+```
+
+Using npm:
+
+```sh
+npm install @barrysande/pesapal-sdk
+```
+
+Using Yarn:
+
+```sh
+yarn add @barrysande/pesapal-sdk
 ```
 
 ## Quick start
 
 ```ts
-import { PesapalClient } from "bbs-pesapal-sdk";
+import { PesapalClient } from "@barrysande/pesapal-sdk";
 
 const pesapal = new PesapalClient({
   consumerKey: process.env.PESAPAL_CONSUMER_KEY!,
@@ -134,6 +148,9 @@ registrations when reconciling configuration.
 
 At least one of `billing.email_address` and `billing.phone_number` must be provided.
 
+> [!TIP]
+> **`billing.phone_number`:** Send it in the 07xxxxxxxx format so that it prefills on the Pesapal payment iframe.
+
 | Billing field   | Notes                                                |
 | --------------- | ---------------------------------------------------- |
 | `email_address` | Customer email address.                              |
@@ -199,7 +216,7 @@ query and process the same completed transaction.
 | `cancelOrder(orderTrackingId)`          | `POST /api/Transactions/CancelOrder`         |
 | `refundRequest(input)`                  | `POST /api/Transactions/RefundRequest`       |
 
-You rarely call `getToken()` yourself — every other method fetches and caches a
+You rarely call `getToken()` in isolation i.e every other method fetches and caches a
 token automatically.
 
 ## Recurring payments
@@ -294,7 +311,7 @@ Every failure throws a `PesapalApiError` with a `reason`:
   (`cancelOrder` / `refundRequest` answered `500`); `message` is Pesapal's reason.
 
 ```ts
-import { PesapalApiError } from "bbs-pesapal-sdk";
+import { PesapalApiError } from "@barrysande/pesapal-sdk";
 
 try {
   await pesapal.cancelOrder(trackingId);

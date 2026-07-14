@@ -1,7 +1,7 @@
 {
-  "name": "bbs-pesapal-sdk",
+  "name": "@barrysande/pesapal-sdk",
   "version": "0.1.0",
-  "description": "Typed Node.js client for the Pesapal API 3.0 — payments, subscriptions, transaction status, IPN registration, refunds and order cancellation.",
+  "description": "An unofficial typed Node.js client for the Pesapal API 3.0, supporting payments, subscriptions, transaction status, IPN registration, refunds, and order cancellation.",
   "keywords": [
     "pesapal",
     "payments",
@@ -13,6 +13,14 @@
   ],
   "author": "Barry Sande (https://github.com/barrysande)",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/barrysande/bbs-pesapal-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/barrysande/bbs-pesapal-sdk/issues"
+  },
+  "homepage": "https://github.com/barrysande/bbs-pesapal-sdk#readme",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,11 +36,17 @@
   "engines": {
     "node": ">=18.0.0"
   },
+  "packageManager": "pnpm@11.5.2",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepublishOnly": "npm run build",
     "test": "node --import tsx --enable-source-maps bin/test.ts",
-    "typecheck": "tsc -p tests/tsconfig.json"
+    "typecheck": "tsc -p tests/tsconfig.json",
+    "prepack": "pnpm build",
+    "prepublishOnly": "pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@japa/expect": "^3.0.7",
