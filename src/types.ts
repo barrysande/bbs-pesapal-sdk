@@ -39,9 +39,21 @@ export interface RegisteredIpn {
 export interface BillingAddress {
   email_address?: string
   phone_number?: string
+  /** Two-character ISO 3166-1 country code, e.g. "KE". */
+  country_code?: string
   first_name?: string
+  middle_name?: string
   last_name?: string
+  line_1?: string
+  line_2?: string
+  city?: string
+  /** Maximum 3 characters according to Pesapal. */
+  state?: string
+  postal_code?: number
+  zip_code?: number
 }
+
+export type RedirectMode = 'TOP_WINDOW' | 'PARENT_WINDOW'
 
 export interface SubmitOrderInput {
   /** Your unique merchant reference for the order, e.g. the order number. */
@@ -52,8 +64,14 @@ export interface SubmitOrderInput {
   description: string
   /** URL Pesapal redirects the customer to after the payment attempt. */
   callbackUrl: string
+  /** Where Pesapal loads the callback URL. Defaults to `TOP_WINDOW`. */
+  redirectMode?: RedirectMode
+  /** URL shown when the customer cancels from Pesapal's payment page. */
+  cancellationUrl?: string
   /** The `ipn_id` obtained from `registerIpn`. */
   notificationId: string
+  /** Store or branch to credit with the payment. */
+  branch?: string
   billing: BillingAddress
 }
 
@@ -64,6 +82,38 @@ export interface SubmitOrderResponse {
   redirect_url: string
   error: PesapalErrorBody | null
   status: string
+}
+
+/** Billing intervals accepted by Pesapal's recurring-payment API. */
+export type SubscriptionFrequency = 'DAILY' | 'WEEKLY' | 'MONTHLY' | 'YEARLY'
+
+export interface SubscriptionDetails {
+  /** First charge date in `dd-MM-yyyy` format. */
+  startDate: string
+  /** Final charge date in `dd-MM-yyyy` format. */
+  endDate: string
+  frequency: SubscriptionFrequency
+}
+
+/**
+ * Creates an order that offers recurring card payments in Pesapal's checkout.
+ * When `subscriptionDetails` is omitted, the customer configures the schedule
+ * in the Pesapal iframe. In both flows, the customer must approve enrollment.
+ */
+export interface SubmitSubscriptionOrderInput extends SubmitOrderInput {
+  /** Customer account or invoice number known to the merchant. */
+  accountNumber: string
+  subscriptionDetails?: SubscriptionDetails
+}
+
+/** Extra status information returned for a recurring charge. */
+export interface SubscriptionTransactionInfo {
+  account_reference: string
+  amount: number
+  first_name: string
+  last_name: string
+  /** Pesapal's identifier for the recurring payment. */
+  correlation_id: string
 }
 
 /**
@@ -79,6 +129,7 @@ export interface TransactionStatus {
   status_code: number
   merchant_reference: string
   currency: string | null
+  subscription_transaction_info?: SubscriptionTransactionInfo | null
   error: PesapalErrorBody | null
   status: string
 }

@@ -9,7 +9,12 @@ export type {
   RefundRequestInput,
   RegisteredIpn,
   RegisterIpnResponse,
+  RedirectMode,
   SubmitOrderInput,
   SubmitOrderResponse,
+  SubmitSubscriptionOrderInput,
+  SubscriptionDetails,
+  SubscriptionFrequency,
+  SubscriptionTransactionInfo,
   TransactionStatus,
 } from './types.js'
