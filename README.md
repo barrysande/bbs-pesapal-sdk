@@ -30,6 +30,38 @@ Using Yarn:
 yarn add @barrysande/pesapal-sdk
 ```
 
+## Use without installing
+
+Installing the package is recommended so that upgrades and fixes can be applied through
+your package manager. If you prefer to keep the client directly in your codebase, copy
+these three files into the same directory:
+
+- [`src/client.ts`](src/client.ts)
+- [`src/types.ts`](src/types.ts)
+- [`src/errors.ts`](src/errors.ts)
+
+For example, your project could contain:
+
+```text
+src/
+└── lib/
+    └── pesapal/
+        ├── client.ts
+        ├── errors.ts
+        └── types.ts
+```
+
+Import the client from its local path instead of the package:
+
+```ts
+import { PesapalClient } from "./lib/pesapal/client.js";
+```
+
+The API and usage are otherwise identical to the examples below. Copied files are not
+updated automatically, so check this repository's releases when upgrading or applying
+fixes. When copying from GitHub, use files from a tagged release rather than the `main`
+branch so that all three files come from the same version.
+
 ## Quick start
 
 ```ts
