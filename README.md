@@ -282,8 +282,7 @@ Cancel an order only while it is still eligible for cancellation:
 await pesapal.cancelOrder(orderTrackingId);
 ```
 
-Refunds use the `confirmation_code` from a completed transaction status—not the order
-tracking ID:
+Refunds use the `confirmation_code` from a completed transaction status:
 
 ```ts
 const status = await pesapal.getTransactionStatus(orderTrackingId);
